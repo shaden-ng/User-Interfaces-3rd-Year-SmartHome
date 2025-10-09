@@ -3,8 +3,8 @@
     {
       "id": "1",
       "name": "living room",
-      "width": 1,
-      "height": 1,
+      "width": 200,
+      "height": 100,
       "x": 2.3,
       "y": 2.5,
       "omschrijving": "this is the living room"

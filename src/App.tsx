@@ -1,9 +1,12 @@
 import {createTheme, ThemeProvider} from "@mui/material";
 import "./App.css"
-import {BrowserRouter, Route, Routes} from "react-router";
+import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import FloorPage from "./pages/FloorPage.tsx";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import axios from "axios";
 
-// const queryClient = new QueryClient()
+axios.defaults.baseURL = "http://localhost:3000";
+const queryClient = new QueryClient()
 
 const theme = createTheme({
     colorSchemes: {
@@ -14,13 +17,16 @@ const theme = createTheme({
 
 function App() {
     return (
-        <BrowserRouter>
-            <ThemeProvider theme={theme}>
-                <Routes>
-                    <Route path={"/floors/:id"} element={<FloorPage/>}></Route>
-                </Routes>
-            </ThemeProvider>
-        </BrowserRouter>
+        <QueryClientProvider client={queryClient}>
+            <BrowserRouter>
+                <ThemeProvider theme={theme}>
+                    <Routes>
+                        <Route path={"/floors/:id"} element={<FloorPage/>}></Route>
+                        <Route path={"/"} element={<Navigate to="/floors/1"/>}/>
+                    </Routes>
+                </ThemeProvider>
+            </BrowserRouter>
+        </QueryClientProvider>
     )
 }
 

@@ -4,7 +4,10 @@ import {useParams} from "react-router";
 
 function FloorPage() {
     const {id} = useParams<{ id: string }>()
-    const floor = useFloors(id!);
+    const {floor, isLoading, error} = useFloors(id!);
+
+    if (isLoading) return <div>Loading floor...</div>;
+    if (error || ! floor) return <div>Floor not found</div>;
 
     return (
         <div>
