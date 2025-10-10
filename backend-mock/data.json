@@ -2,12 +2,30 @@
   "floors": [
     {
       "id": "1",
-      "name": "living room",
-      "width": 200,
-      "height": 100,
+      "name": "Ground Floor",
+      "width": 300,
+      "height": 300,
       "x": 2.3,
       "y": 2.5,
-      "omschrijving": "this is the living room"
+      "description": "this is the floor with the entrance to the house"
+    },
+    {
+      "id": "2",
+      "name": "1st Floor",
+      "width": 300,
+      "height": 300,
+      "x": 4.2,
+      "y": 5.2,
+      "description": "this is the second floor of the house"
+    },
+    {
+      "id": "3",
+      "name": "2nd Floor",
+      "width": 300,
+      "height": 300,
+      "x": 4.2,
+      "y": 5.2,
+      "description": "this is the attic of the house"
     }
   ]
 }

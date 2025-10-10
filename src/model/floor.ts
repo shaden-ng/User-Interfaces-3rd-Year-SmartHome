@@ -5,5 +5,7 @@ export type Floor = {
     height: number
     x: number
     y: number
-    omschrijving: string
+    description: string
 }
+
+export type NewFloorDto = Omit<Floor, "id">

@@ -4,6 +4,7 @@ import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import FloorPage from "./pages/FloorPage.tsx";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import axios from "axios";
+import AllFloorsPage from "./pages/AllFloorsPage.tsx";
 
 axios.defaults.baseURL = "http://localhost:3000";
 const queryClient = new QueryClient()
@@ -22,7 +23,8 @@ function App() {
                 <ThemeProvider theme={theme}>
                     <Routes>
                         <Route path={"/floors/:id"} element={<FloorPage/>}></Route>
-                        <Route path={"/"} element={<Navigate to="/floors/1"/>}/>
+                        <Route path={"/floors"} element={<AllFloorsPage></AllFloorsPage>}/>
+                        <Route path={"/"} element={<Navigate to="/floors"/>}/>
                     </Routes>
                 </ThemeProvider>
             </BrowserRouter>

@@ -1,12 +1,12 @@
     import type {Floor} from "../model/floor.ts";
     import {Box} from "@mui/material";
-    import "./FloorView.css"
+    import "./FloorViewBig.css"
 
     interface FloorProps {
         floor: Floor
     }
 
-    export function FloorView({floor}: FloorProps) {
+    export function FloorViewBig({floor}: FloorProps) {
         return (
             <div>
                 <h3 className={"floor-name"}>{floor.name}</h3>

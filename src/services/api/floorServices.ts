@@ -1,4 +1,4 @@
-import type {Floor} from "../../model/floor.ts";
+import type {Floor, NewFloorDto} from "../../model/floor.ts";
 import axios from 'axios';
 
 export async function getAllFloors() {
@@ -9,4 +9,9 @@ export async function getAllFloors() {
 export async function getFloor(id: string) {
     const {data: floor} = await axios.get<Floor>(`/floors/${id}`);
     return floor;
+}
+
+export async function addFloor(floor: NewFloorDto) {
+    const {data: newFloor} = await axios.post<Floor>(`/floors`, floor);
+    return newFloor;
 }
