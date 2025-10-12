@@ -1,4 +1,4 @@
-import type {Floor} from "../model/floor.ts";
+import type {Floor} from "../../../model/floor.ts";
 import {Box} from "@mui/material";
 import "./FloorViewBig.css"
 

@@ -20,3 +20,8 @@ export async function removeFloor(id: string) {
     const {data} = await axios.delete<Floor>(`/floors/${id}`);
     return data;
 }
+
+export async function updateFloor(id: string, floor: Partial<NewFloorDto>) {
+    const { data } = await axios.put<Floor>(`/floors/${id}`, floor);
+    return data;
+}

@@ -1,6 +1,6 @@
 import {useFormContext} from "react-hook-form";
 import {Stack, TextField} from "@mui/material";
-import type {FloorFormValues} from "./AddFloorDialog.tsx";
+import type {FloorFormValues} from "../../../validation/floorschema.ts";
 
 const MAX_NAME_LENGTH = 20
 const MAX_DESCRIPTION_LENGTH = 200
@@ -48,7 +48,7 @@ export function FloorFormFields() {
                     error={!!errors.width}
                     helperText={errors.width?.message}
                     slotProps={{input: {inputProps: {min: 1, max: MAX_SIZE}}}}
-                    {...register("width")}
+                    {...register("width", { valueAsNumber: true })}
                 />
 
                 <TextField
@@ -58,7 +58,7 @@ export function FloorFormFields() {
                     error={!!errors.height}
                     helperText={errors.height?.message}
                     slotProps={{input: {inputProps: {min: 1, max: MAX_SIZE}}}}
-                    {...register("height")}
+                    {...register("height", { valueAsNumber: true })} // <--- add valueAsNumber
                 />
             </Stack>
         </Stack>

@@ -10,13 +10,22 @@
       "description": "this is the floor with the entrance to the house"
     },
     {
-      "id": "2",
-      "name": "1st Floor",
+      "name": "3rd floor",
       "width": 300,
       "height": 300,
-      "x": 4.2,
-      "y": 5.2,
-      "description": "this is the second floor of the house"
+      "x": 2.5,
+      "y": 2.5,
+      "description": "this is the attic",
+      "id": "mHw8BiI"
+    },
+    {
+      "name": "Test",
+      "width": 300,
+      "height": 300,
+      "x": 2.5,
+      "y": 2.5,
+      "description": "dataaaaaaaaaaaa",
+      "id": "IalnoGz"
     }
   ]
 }
