@@ -10,10 +10,14 @@ export function FloorViewSmall({floor}: FloorProps) {
     return (
         <div>
             <Box sx={{
-                width: floor.width * 0.3,
+                width: floor.width,
                 height: floor.height * 0.3,
                 backgroundColor: "gray",
                 borderRadius: 4,
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                my: 2
             }}>
                 <h3 className={"floor-name"}>{floor.name}</h3>
             </Box>

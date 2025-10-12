@@ -15,3 +15,8 @@ export async function addFloor(floor: NewFloorDto) {
     const {data: newFloor} = await axios.post<Floor>(`/floors`, floor);
     return newFloor;
 }
+
+export async function removeFloor(id: string) {
+    const {data} = await axios.delete<Floor>(`/floors/${id}`);
+    return data;
+}

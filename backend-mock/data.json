@@ -17,15 +17,6 @@
       "x": 4.2,
       "y": 5.2,
       "description": "this is the second floor of the house"
-    },
-    {
-      "id": "3",
-      "name": "2nd Floor",
-      "width": 300,
-      "height": 300,
-      "x": 4.2,
-      "y": 5.2,
-      "description": "this is the attic of the house"
     }
   ]
 }

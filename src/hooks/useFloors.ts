@@ -1,4 +1,4 @@
-import {addFloor, getAllFloors, getFloor} from "../services/api/floorServices.ts";
+import {addFloor, getAllFloors, getFloor, removeFloor} from "../services/api/floorServices.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Floor, NewFloorDto} from "../model/floor.ts";
 
@@ -39,12 +39,31 @@ export function useAddFloor() {
             mutationFn: (newFloor: NewFloorDto) => {
                 return addFloor(newFloor)
             },
-            onSuccess: () => queryClient.invalidateQueries({queryKey: ['piggyBank']}),
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['floors']}),
         })
 
     return {
         isPending,
         isError,
         addNewFloor: mutate,
+    }
+}
+
+export function useRemoveFloor() {
+    const queryClient = useQueryClient()
+    const {
+        mutate,
+        isPending,
+        isError,
+    } = useMutation(
+        {
+            mutationFn: (id: string) => removeFloor(id),
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['floors']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        removeFloor: mutate,
     }
 }
