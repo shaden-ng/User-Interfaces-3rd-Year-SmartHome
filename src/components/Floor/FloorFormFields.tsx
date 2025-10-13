@@ -2,9 +2,10 @@ import {useFormContext} from "react-hook-form";
 import {Stack, TextField} from "@mui/material";
 import type {FloorFormValues} from "../../../validation/floorschema.ts";
 
-const MAX_NAME_LENGTH = 20
-const MAX_DESCRIPTION_LENGTH = 200
-const MAX_SIZE = 1000
+export const MAX_NAME_LENGTH = 20
+export const MAX_DESCRIPTION_LENGTH = 200
+export const FLOOR_MAX_WIDTH = 500
+export const FLOOR_MAX_HEIGHT = 500
 
 export function FloorFormFields() {
     const {
@@ -40,14 +41,14 @@ export function FloorFormFields() {
             />
 
             <Stack direction="row" spacing={1}>
-
+                {/*TODO HOW TO DO INPUT AS NUMBER*/}
                 <TextField
                     type="number"
                     label="Width"
                     fullWidth
                     error={!!errors.width}
                     helperText={errors.width?.message}
-                    slotProps={{input: {inputProps: {min: 1, max: MAX_SIZE}}}}
+                    slotProps={{input: {inputProps: {min: 1, max: FLOOR_MAX_WIDTH}}}}
                     {...register("width", { valueAsNumber: true })}
                 />
 
@@ -57,8 +58,30 @@ export function FloorFormFields() {
                     fullWidth
                     error={!!errors.height}
                     helperText={errors.height?.message}
-                    slotProps={{input: {inputProps: {min: 1, max: MAX_SIZE}}}}
+                    slotProps={{input: {inputProps: {min: 1, max: FLOOR_MAX_HEIGHT}}}}
                     {...register("height", { valueAsNumber: true })} // <--- add valueAsNumber
+                />
+            </Stack>
+            <Stack direction="row" spacing={1}>
+
+                <TextField
+                    type="number"
+                    label="X"
+                    fullWidth
+                    error={!!errors.x}
+                    helperText={errors.x?.message}
+                    slotProps={{input: {inputProps: {min: 1, max: FLOOR_MAX_WIDTH}}}}
+                    {...register("x", { valueAsNumber: true })}
+                />
+
+                <TextField
+                    type="number"
+                    label="Y"
+                    fullWidth
+                    error={!!errors.y}
+                    helperText={errors.y?.message}
+                    slotProps={{input: {inputProps: {min: 1, max: FLOOR_MAX_HEIGHT}}}}
+                    {...register("y", { valueAsNumber: true })} // <--- add valueAsNumber
                 />
             </Stack>
         </Stack>

@@ -6,9 +6,9 @@ import MenuIcon from '@mui/icons-material/Menu';
 import {useState} from "react";
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {type FloorFormValues} from "../components/Floor/AddFloorDialog.tsx";
 import { NavigateBackButton } from "../components/NavigateBackButton.tsx";
 import EditFloorDialog from "../components/Floor/EditFloorDialog.tsx";
+import type {FloorFormValues} from "../../validation/floorschema.ts";
 
 function FloorPage() {
     const {id} = useParams<{ id: string }>()

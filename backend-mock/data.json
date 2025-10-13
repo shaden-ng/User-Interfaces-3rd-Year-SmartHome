@@ -5,25 +5,25 @@
       "name": "Ground Floor",
       "width": 300,
       "height": 300,
-      "x": 2.3,
-      "y": 2.5,
+      "x": 25,
+      "y": 25,
       "description": "this is the floor with the entrance to the house"
     },
     {
       "name": "3rd floor",
       "width": 300,
       "height": 300,
-      "x": 2.5,
-      "y": 2.5,
+      "x": 200,
+      "y": 200,
       "description": "this is the attic",
       "id": "mHw8BiI"
     },
     {
       "name": "Test",
-      "width": 300,
-      "height": 300,
-      "x": 2.5,
-      "y": 2.5,
+      "width": 500,
+      "height": 500,
+      "x": 0,
+      "y": 0,
       "description": "dataaaaaaaaaaaa",
       "id": "IalnoGz"
     }
