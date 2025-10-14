@@ -1,7 +1,7 @@
 export type Room = {
-    id: number,
+    id: string,
     name: string,
-    floorId: string,
+    floorsId: string,
     width: number,
     height: number,
     x: number,

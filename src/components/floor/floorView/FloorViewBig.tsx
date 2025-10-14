@@ -1,7 +1,7 @@
 import type {Floor} from "../../../model/floor.ts";
 import "./FloorViewBig.scss"
 import {FLOOR_MAX_HEIGHT, FLOOR_MAX_WIDTH} from "../../../services/utils/configuration.ts";
-import {RoomView} from "../../room/RoomView.tsx";
+import {RoomViewSmall} from "../../room/roomView/RoomViewSmall.tsx";
 import {useGetRoomsByFloorId} from "../../../hooks/useRooms.ts";
 import {Box} from "@mui/material";
 
@@ -20,13 +20,36 @@ export function FloorViewBig({floor}: FloorProps) {
     return (
         <div>
             <h2 className={"floor-name"}>Floor Plan</h2>
-            <Box className={"floor-plan"} style={{width: FLOOR_MAX_WIDTH, height: FLOOR_MAX_HEIGHT}}>
-                <h3 className={"floor-name"}>{floor.name}</h3>
+            <Box
+                className={"floor-plan"}
+                style={{
+                    width: FLOOR_MAX_WIDTH,
+                    height: FLOOR_MAX_HEIGHT,
+                    position: "relative", // needed for absolute children
+                }}
+            >
+                <h3 className={"floor-name"}
+                    style={{
+                        position: "absolute",
+                        top: floor.y - 30, // place above floor (adjust -25 as needed)
+                        left: floor.x,
+                        margin: 0,
+                    }}
+                >
+                    {floor.name}
+                </h3>
                 <div className={"floor"}
-                     style={{width: floor.width, height: floor.height, top: floor.y, left: floor.x}}>
-                    {rooms.map((room) => (
-                        <RoomView key={room.id} room={room} floor={floor}></RoomView>
-                    ))}
+                     style={{
+                         width: floor.width,
+                         height: floor.height,
+                         top: floor.y,
+                         left: floor.x,
+                     }}>
+                    {
+                        rooms.map((room) => (
+                        <RoomViewSmall key={room.id} room={room} floor={floor}></RoomViewSmall>
+                    ))
+                    }
                 </div>
             </Box>
         </div>

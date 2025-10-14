@@ -9,6 +9,7 @@ export const FLOOR_MIN_WIDTH = 1
 export const FLOOR_MIN_HEIGHT = 1
 export const FLOOR_MAX_WIDTH = 500
 export const FLOOR_MAX_HEIGHT = 500
+
 export const FLOOR_MIN_X = 1
 export const FLOOR_MIN_Y = 1
 export const FLOOR_MAX_X = 400
@@ -19,6 +20,12 @@ export const ROOM_MIN_WIDTH = 1
 export const ROOM_MIN_HEIGHT = 1
 export const ROOM_MIN_X = 1
 export const ROOM_MIN_Y = 1
+
+export const ROOM_MAX_WIDTH = 500
+export const ROOM_MAX_HEIGHT = 500
+export const ROOM_MAX_X = 400
+export const ROOM_MAX_Y = 400
+
 
 //full house floor plan
 // {

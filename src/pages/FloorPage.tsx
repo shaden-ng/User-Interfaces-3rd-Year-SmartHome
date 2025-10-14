@@ -11,9 +11,12 @@ import EditFloorDialog from "../components/floor/EditFloorDialog.tsx";
 import type {FloorFormValues} from "../../validation/floorschema.ts";
 import {ErrorBoundary} from "react-error-boundary";
 import {FLOOR_MAX_HEIGHT, FLOOR_MAX_WIDTH} from "../services/utils/configuration.ts";
+import AddIcon from '@mui/icons-material/Add';
+import AddRoomDialog from "../components/room/AddRoomDialog.tsx";
+import type {RoomFormValues} from "../../validation/roomschema.ts";
+import {useAddRoom} from "../hooks/useRooms.ts";
 
 export function FloorPage() {
-
     return (
         <ErrorBoundary fallback={<ErrorFallback/>}>
             <Suspense fallback={<FloorFallback/>}>
@@ -31,6 +34,8 @@ function FloorPageContent() {
     const [open, setOpen] = useState(false);
     const navigate = useNavigate();
     const [isEditFloorDialogOpen, setEditFloorDialogOpen] = useState(false)
+    const {addNewRoom} = useAddRoom(floor.id);
+    const [isAddRoomDialogOpen, setAddRoomDialogOpen] = useState(false);
 
     const toggleDrawer = (newOpen: boolean) => () => {
         setOpen(newOpen);
@@ -47,9 +52,20 @@ function FloorPageContent() {
         setEditFloorDialogOpen(true)
     };
 
+    const openAddRoomDialog = () => {
+        setOpen(false);
+        setAddRoomDialogOpen(true)
+    };
+
     const handleEditFloor = (floor: FloorFormValues) => {
         updateFloor({id: id!, data: floor});
         setEditFloorDialogOpen(false)
+    }
+
+
+    function handleAddRoom(room: RoomFormValues) {
+        addNewRoom({floorsId: floor.id, ...room})
+        setAddRoomDialogOpen(false)
     }
 
     const DrawerContent = (
@@ -60,6 +76,9 @@ function FloorPageContent() {
                         <MenuIcon/>
                     </Button>
                 </Box>
+                <Button variant="outlined" color="secondary" onClick={openAddRoomDialog}>
+                    <AddIcon/>
+                </Button>
                 <Button variant="outlined" color="primary" onClick={openEditFloorDialog}>
                     <EditIcon/>
                 </Button>
@@ -93,6 +112,12 @@ function FloorPageContent() {
                 onEditFloor={handleEditFloor}
                 onClose={() => setEditFloorDialogOpen(false)}>
             </EditFloorDialog>
+
+            <AddRoomDialog
+                isOpen={isAddRoomDialogOpen}
+                onAddRoom={handleAddRoom}
+                onClose={() => setAddRoomDialogOpen(false)}>
+            </AddRoomDialog>
         </div>
     )
 }

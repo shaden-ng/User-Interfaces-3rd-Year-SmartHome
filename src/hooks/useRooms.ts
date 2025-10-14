@@ -32,7 +32,7 @@ export function useGetRoomsByFloorId(floorId: string) {
     }
 }
 
-export function useGetRoom(id: string) {
+export function useRoom(id: string) {
     const {data: room} = useSuspenseQuery({
         queryKey: ["rooms", id],
         queryFn: () => getRoom(id)
@@ -43,7 +43,7 @@ export function useGetRoom(id: string) {
     };
 }
 
-export function useAddRoom() {
+export function useAddRoom(floorsId: string) {
     const queryClient = useQueryClient()
     const {
         mutate,
@@ -54,7 +54,7 @@ export function useAddRoom() {
             mutationFn: (newRoom: NewRoomDto) => {
                 return addRoom(newRoom)
             },
-            onSuccess: () => queryClient.invalidateQueries({queryKey: ['rooms']}),
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['roomsByFloor', floorsId]}),
         })
 
     return {

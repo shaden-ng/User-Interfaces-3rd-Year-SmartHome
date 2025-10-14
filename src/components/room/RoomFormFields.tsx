@@ -1,12 +1,14 @@
 import {useFormContext} from "react-hook-form";
 import {Stack, TextField} from "@mui/material";
-import {MAX_DESCRIPTION_LENGTH, MAX_NAME_LENGTH} from "../../services/utils/configuration.ts";
+import {
+    MAX_DESCRIPTION_LENGTH,
+    MAX_NAME_LENGTH,
+    ROOM_MAX_HEIGHT,
+    ROOM_MAX_WIDTH,
+    ROOM_MAX_X,
+    ROOM_MAX_Y, ROOM_MIN_HEIGHT, ROOM_MIN_WIDTH, ROOM_MIN_X, ROOM_MIN_Y
+} from "../../services/utils/configuration.ts";
 import type {RoomFormValues} from "../../../validation/roomschema.ts";
-
-export const ROOM_MAX_WIDTH = 500
-export const ROOM_MAX_HEIGHT = 500
-export const ROOM_MAX_X = 400
-export const ROOM_MAX_Y = 400
 
 export function RoomFormFields() {
     const {
@@ -49,7 +51,7 @@ export function RoomFormFields() {
                     fullWidth
                     error={!!errors.width}
                     helperText={errors.width?.message}
-                    slotProps={{input: {inputProps: {min: 1, max: ROOM_MAX_WIDTH}}}}
+                    slotProps={{input: {inputProps: {min: ROOM_MIN_WIDTH, max: ROOM_MAX_WIDTH}}}}
                     {...register("width", { valueAsNumber: true })}
                 />
 
@@ -59,7 +61,7 @@ export function RoomFormFields() {
                     fullWidth
                     error={!!errors.height}
                     helperText={errors.height?.message}
-                    slotProps={{input: {inputProps: {min: 1, max: ROOM_MAX_HEIGHT}}}}
+                    slotProps={{input: {inputProps: {min: ROOM_MIN_HEIGHT, max: ROOM_MAX_HEIGHT}}}}
                     {...register("height", { valueAsNumber: true })} // <--- add valueAsNumber
                 />
             </Stack>
@@ -71,7 +73,7 @@ export function RoomFormFields() {
                     fullWidth
                     error={!!errors.x}
                     helperText={errors.x?.message}
-                    slotProps={{input: {inputProps: {min: 1, max: ROOM_MAX_X}}}}
+                    slotProps={{input: {inputProps: {min: ROOM_MIN_X, max: ROOM_MAX_X}}}}
                     {...register("x", { valueAsNumber: true })}
                 />
 
@@ -81,7 +83,7 @@ export function RoomFormFields() {
                     fullWidth
                     error={!!errors.y}
                     helperText={errors.y?.message}
-                    slotProps={{input: {inputProps: {min: 1, max: ROOM_MAX_Y}}}}
+                    slotProps={{input: {inputProps: {min: ROOM_MIN_Y, max: ROOM_MAX_Y}}}}
                     {...register("y", { valueAsNumber: true })} // <--- add valueAsNumber
                 />
             </Stack>

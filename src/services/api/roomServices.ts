@@ -18,7 +18,7 @@ export async function getRoom(id: string) {
 }
 
 export async function addRoom(room: NewRoomDto) {
-    const {data: newRoom} = await axios.post<Room>(`/rooms`, room);
+    const { data: newRoom } = await axios.post<Room>(`/rooms`, room);
     return newRoom;
 }
 
