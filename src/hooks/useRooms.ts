@@ -1,7 +1,6 @@
-import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 import {
     addRoom,
-    getAllRooms,
     getRoom,
     getRoomsByFloorId,
     removeRoom,
@@ -9,42 +8,38 @@ import {
 } from "../services/api/roomServices.ts";
 import type {NewRoomDto, Room} from "../model/room.ts";
 
-export function useGetAllRooms() {
-    const {data: rooms, isLoading, error} = useQuery<Room[]>({
-        queryKey: ["rooms"],
-        queryFn: getAllRooms
-    })
-
-    return {
-        rooms: rooms,
-        isLoading,
-        error
-    };
-}
+// export function useGetAllRooms() {
+//     const {data: rooms, isLoading, error} = useQuery<Room[]>({
+//         queryKey: ["rooms"],
+//         queryFn: getAllRooms
+//     })
+//
+//     return {
+//         rooms: rooms,
+//         isLoading,
+//         error
+//     };
+// }
 
 export function useGetRoomsByFloorId(floorId: string) {
-    const {data: rooms = [], isLoading, error} = useQuery<Room[]>({
+    const {data: rooms} = useSuspenseQuery<Room[]>({
         queryKey: ["roomsByFloor", floorId],
         queryFn: () => getRoomsByFloorId(floorId),
     });
 
     return {
         rooms: rooms,
-        isLoading,
-        error
     }
 }
 
 export function useGetRoom(id: string) {
-    const {data: room, isLoading, error} = useQuery({
+    const {data: room} = useSuspenseQuery({
         queryKey: ["rooms", id],
         queryFn: () => getRoom(id)
     })
 
     return {
         room: room,
-        isLoading,
-        error
     };
 }
 

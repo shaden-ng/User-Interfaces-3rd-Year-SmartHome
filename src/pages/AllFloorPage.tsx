@@ -1,16 +1,31 @@
 import {useAddFloor, useAllFloors} from "../hooks/useFloors.ts";
+import {ErrorBoundary} from "react-error-boundary"
 import {Link} from "react-router-dom";
 import {FloorViewSmall} from "../components/floor/floorView/FloorViewSmall.tsx";
-import {useState} from "react";
-import AddFloorDialog, {type FloorFormValues} from "../components/floor/AddFloorDialog.tsx";
+import {Suspense, useState} from "react";
+import type {FloorFormValues} from "../../validation/floorschema.ts";
+import AddFloorDialog from "../components/floor/AddFloorDialog.tsx";
+import {Alert, Box, Skeleton} from "@mui/material";
 
-function AllFloorPage() {
-    const {floors, isLoading, error} = useAllFloors();
+export function AllFloorPage() {
+
+    return (
+        <ErrorBoundary fallback={<ErrorFallback/>}>
+            <Suspense fallback={<FloorsFallback/>}>
+                <AllFloorPageContent/>
+            </Suspense>
+        </ErrorBoundary>
+    )
+}
+
+
+function AllFloorPageContent() {
+    const {floors} = useAllFloors();
     const {isPending: isPendingAddFloor, isError: isErrorAddFloor, addNewFloor} = useAddFloor()
     const [isAddFloorDialogOpen, setAddFloorDialogOpen] = useState(false)
 
-    if (isLoading || isPendingAddFloor) return <div>Loading floors...</div>;
-    if (error || !floors || isErrorAddFloor) return <div>Floors not found</div>;
+    if (isPendingAddFloor) return <div>Adding floor...</div>;
+    if (isErrorAddFloor) return <div>Error adding floor!</div>;
 
 
     function handleAddFloor(floor: FloorFormValues) {
@@ -38,6 +53,30 @@ function AllFloorPage() {
                 onAddFloor={handleAddFloor}
                 onClose={() => setAddFloorDialogOpen(false)}>
             </AddFloorDialog>
+        </div>
+    )
+}
+
+function FloorsFallback() {
+    return (
+        <Box display="flex" justifyContent="center" flexWrap="wrap" sx={{minHeight: 240}}>
+            {Array.from({length: 3}).map((_, i) => (
+                <Box key={i} sx={{width: 260}}>
+                    <Skeleton variant="rounded" width={260} height={60}/>
+                </Box>
+            ))}
+        </Box>
+    )
+}
+
+function ErrorFallback() {
+    return (
+        <div className={"error-page"}>
+            <Box display="flex" justifyContent="center">
+                <Alert severity="error" sx={{maxWidth: 720, mt: 40}}>
+                    <strong>Couldn’t load floors.</strong><br/>
+                </Alert>
+            </Box>
         </div>
     )
 }

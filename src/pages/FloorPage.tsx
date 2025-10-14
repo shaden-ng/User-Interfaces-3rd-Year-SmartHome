@@ -1,26 +1,36 @@
 import {FloorViewBig} from "../components/floor/floorView/FloorViewBig.tsx";
 import {useFloor, useRemoveFloor, useUpdateFloor} from "../hooks/useFloors.ts";
 import {useNavigate, useParams} from "react-router";
-import {Drawer, Button, Box, Stack} from "@mui/material";
+import {Drawer, Button, Box, Stack, Skeleton, Alert} from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
-import {useState} from "react";
+import {Suspense, useState} from "react";
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {NavigateBackButton} from "../components/NavigateBackButton.tsx";
 import EditFloorDialog from "../components/floor/EditFloorDialog.tsx";
 import type {FloorFormValues} from "../../validation/floorschema.ts";
+import {ErrorBoundary} from "react-error-boundary";
+import {FLOOR_MAX_HEIGHT, FLOOR_MAX_WIDTH} from "../services/utils/configuration.ts";
 
-function FloorPage() {
+export function FloorPage() {
+
+    return (
+        <ErrorBoundary fallback={<ErrorFallback/>}>
+            <Suspense fallback={<FloorFallback/>}>
+                <FloorPageContent/>
+            </Suspense>
+        </ErrorBoundary>
+    )
+}
+
+function FloorPageContent() {
     const {id} = useParams<{ id: string }>()
-    const {floor, isLoading, error} = useFloor(id!);
+    const {floor} = useFloor(id!);
     const {removeFloor} = useRemoveFloor();
     const {updateFloor} = useUpdateFloor();
     const [open, setOpen] = useState(false);
     const navigate = useNavigate();
     const [isEditFloorDialogOpen, setEditFloorDialogOpen] = useState(false)
-
-    if (isLoading) return <div>Loading floor...</div>;
-    if (error || !floor) return <div>Floor not found</div>;
 
     const toggleDrawer = (newOpen: boolean) => () => {
         setOpen(newOpen);
@@ -86,5 +96,26 @@ function FloorPage() {
         </div>
     )
 }
+
+function FloorFallback() {
+    return (
+        <Box mt={10}>
+            <Skeleton variant="rectangular" width={FLOOR_MAX_WIDTH} height={FLOOR_MAX_HEIGHT}/>
+        </Box>
+    )
+}
+
+function ErrorFallback() {
+    return (
+        <div className={"error-page"}>
+            <Box display="flex" justifyContent="center">
+                <Alert severity="error" sx={{maxWidth: 720, mt: 40}}>
+                    <strong>Couldn’t load floor.</strong><br/>
+                </Alert>
+            </Box>
+        </div>
+    )
+}
+
 
 export default FloorPage;

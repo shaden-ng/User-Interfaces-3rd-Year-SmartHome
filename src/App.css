@@ -40,3 +40,11 @@
 .read-the-docs {
   color: #888;
 }
+
+.error-page{
+    background-image: url("/src/assets/oopsSomethingWentWrong.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 45vh;
+    width: 45vh;
+}
