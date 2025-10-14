@@ -1,6 +1,6 @@
 import {addFloor, getAllFloors, getFloor, removeFloor, updateFloor} from "../services/api/floorServices.ts";
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
-import type {Floor, NewRoomDto} from "../model/floor.ts";
+import type {Floor, NewFloorDto} from "../model/floor.ts";
 
 export function useAllFloors() {
     const {data: floors} = useSuspenseQuery<Floor[]>({
@@ -32,7 +32,7 @@ export function useAddFloor() {
         isError,
     } = useMutation(
         {
-            mutationFn: (newFloor: NewRoomDto) => {
+            mutationFn: (newFloor: NewFloorDto) => {
                 return addFloor(newFloor)
             },
             onSuccess: () => queryClient.invalidateQueries({queryKey: ['floors']}),
@@ -68,7 +68,7 @@ export function useUpdateFloor() {
     const queryClient = useQueryClient();
 
     const {mutate, isPending, isError} = useMutation({
-        mutationFn: ({id, data}: { id: string, data: NewRoomDto }) =>
+        mutationFn: ({id, data}: { id: string, data: NewFloorDto }) =>
             updateFloor(id, data),
         onSuccess: () => queryClient.invalidateQueries({queryKey: ["floors"]}), // refresh floors list
     });

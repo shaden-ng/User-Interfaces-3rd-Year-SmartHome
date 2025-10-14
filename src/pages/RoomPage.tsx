@@ -9,7 +9,9 @@ import {ErrorBoundary} from "react-error-boundary";
 import {ROOM_MAX_HEIGHT, ROOM_MAX_WIDTH} from "../services/utils/configuration.ts";
 import AddIcon from '@mui/icons-material/Add';
 import {RoomViewBig} from "../components/room/roomView/RoomViewBig.tsx";
-import {useRemoveRoom, useRoom} from "../hooks/useRooms.ts";
+import {useRemoveRoom, useRoom, useUpdateRoom} from "../hooks/useRooms.ts";
+import type {RoomFormValues} from "../../validation/roomschema.ts";
+import EditRoomDialog from "../components/room/EditRoomDialog.tsx";
 
 export function RoomPage() {
     return (
@@ -22,11 +24,13 @@ export function RoomPage() {
 }
 
 function RoomPageContent() {
-    const {id} = useParams<{ id: string }>()
+    const { floorsId, id } = useParams<{ floorsId: string; id: string }>();
     const {room} = useRoom(id!);
     const [open, setOpen] = useState(false);
     const navigate = useNavigate();
     const {removeRoom} = useRemoveRoom();
+    const [isEditRoomDialogOpen, setEditRoomDialogOpen] = useState(false)
+    const {updateRoom} = useUpdateRoom();
 
     const toggleDrawer = (newOpen: boolean) => () => {
         setOpen(newOpen);
@@ -37,6 +41,22 @@ function RoomPageContent() {
         setOpen(false);
         navigate(-1);
     };
+
+    const openEditRoomDialog = () => {
+        setOpen(false);
+        setEditRoomDialogOpen(true)
+    };
+
+    const handleEditRoom = (room: RoomFormValues) => {
+        updateRoom({
+            id: id!, data: {
+                ...room,
+                floorsId: floorsId!,
+            },
+        });
+        setEditRoomDialogOpen(false)
+        navigate(-1);
+    }
 
     const DrawerContent = (
         <Box sx={{width: 150, padding: 2}}>
@@ -49,7 +69,7 @@ function RoomPageContent() {
                 <Button variant="outlined" color="secondary" /*onClick={openAddRoomDialog}*/>
                     <AddIcon/>
                 </Button>
-                <Button variant="outlined" color="primary" /*onClick={openEditFloorDialog}*/>
+                <Button variant="outlined" color="primary" onClick={openEditRoomDialog}>
                     <EditIcon/>
                 </Button>
                 <Button variant="contained" color="error" onClick={handleDeleteRoom}>
@@ -74,13 +94,22 @@ function RoomPageContent() {
             <Drawer open={open} onClose={toggleDrawer(false)} anchor="right">
                 {DrawerContent}
             </Drawer>
+
+            <EditRoomDialog
+                room={room}
+                isOpen={isEditRoomDialogOpen}
+                onEditRoom={handleEditRoom}
+                onClose={() => setEditRoomDialogOpen(false)}>
+            </EditRoomDialog>
+
         </div>
     )
 }
 
 function RoomFallback() {
     return (
-        <Box mt={10}>
+        <Box mt={5} justifyItems="center">
+            <Skeleton variant={"text"} width={150} height={75}></Skeleton>
             <Skeleton variant="rectangular" width={ROOM_MAX_WIDTH} height={ROOM_MAX_HEIGHT}/>
         </Box>
     )

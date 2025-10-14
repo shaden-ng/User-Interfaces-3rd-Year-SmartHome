@@ -5,7 +5,7 @@ import {FloorViewSmall} from "../components/floor/floorView/FloorViewSmall.tsx";
 import {Suspense, useState} from "react";
 import type {FloorFormValues} from "../../validation/floorschema.ts";
 import AddFloorDialog from "../components/floor/AddFloorDialog.tsx";
-import {Alert, Box, Skeleton} from "@mui/material";
+import {Alert, Box, Skeleton, Button} from "@mui/material";
 
 export function AllFloorPage() {
 
@@ -36,9 +36,9 @@ function AllFloorPageContent() {
     return (
         <div>
             <div style={{textAlign: "start"}}>
-                <button onClick={() => setAddFloorDialogOpen(true)}>
-                    Add New Floor
-                </button>
+                <Button variant={"outlined"} onClick={() => setAddFloorDialogOpen(true)}>
+                    Add Floor
+                </Button>
             </div>
             <div>
                 {[...floors].reverse().map(floor => (
@@ -59,7 +59,7 @@ function AllFloorPageContent() {
 
 function FloorsFallback() {
     return (
-        <Box display="flex" justifyContent="center" flexWrap="wrap" sx={{minHeight: 240}}>
+        <Box display="flex" justifyContent="center" flexWrap="wrap" sx={{minHeight: 250}}>
             {Array.from({length: 3}).map((_, i) => (
                 <Box key={i} sx={{width: 260}}>
                     <Skeleton variant="rounded" width={260} height={60}/>

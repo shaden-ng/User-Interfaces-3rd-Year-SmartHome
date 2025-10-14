@@ -124,7 +124,8 @@ function FloorPageContent() {
 
 function FloorFallback() {
     return (
-        <Box mt={10}>
+        <Box mt={5} justifyItems="center">
+            <Skeleton variant={"text"} width={150} height={75}></Skeleton>
             <Skeleton variant="rectangular" width={FLOOR_MAX_WIDTH} height={FLOOR_MAX_HEIGHT}/>
         </Box>
     )

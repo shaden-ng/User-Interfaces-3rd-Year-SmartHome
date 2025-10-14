@@ -15,7 +15,7 @@ export function RoomViewSmall({room, floor}: RoomProps) {
     const topPercent = (room.y / floor.height) * 100;
 
     return (
-        <Link to={`/rooms/${room.id}`}>
+        <Link to={`/floors/${floor.id}/rooms/${room.id}`}>
             <Box className="room" sx={{
                 width: `${widthPercent}%`,
                 height: `${heightPercent}%`,

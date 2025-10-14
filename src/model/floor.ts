@@ -8,4 +8,4 @@ export type Floor = {
     description: string
 }
 
-export type NewRoomDto = Omit<Floor, "id">
+export type NewFloorDto = Omit<Floor, "id">

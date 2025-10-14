@@ -23,7 +23,7 @@ function App() {
             <BrowserRouter>
                 <ThemeProvider theme={theme}>
                     <Routes>
-                        <Route path={"/rooms/:id"} element={<RoomPage/>}></Route>
+                        <Route path={"/floors/:floorsId/rooms/:id"} element={<RoomPage/>}></Route>
                         <Route path={"/floors/:id"} element={<FloorPage/>}></Route>
                         <Route path={"/floors"} element={<AllFloorPage></AllFloorPage>}/>
                         <Route path={"/"} element={<Navigate to="/floors"/>}/>

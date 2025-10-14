@@ -58,6 +58,16 @@
       "y": 0,
       "description": "toilet",
       "id": "R86bcAX"
+    },
+    {
+      "name": "Old Room",
+      "width": 200,
+      "height": 300,
+      "x": 1,
+      "y": 2.5,
+      "description": "this is my oldest room",
+      "floorsId": "IalnoGz",
+      "id": "X_fWFuP"
     }
   ]
 }
