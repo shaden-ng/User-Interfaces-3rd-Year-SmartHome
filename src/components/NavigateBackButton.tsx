@@ -6,13 +6,7 @@ export function NavigateBackButton() {
     const navigate = useNavigate();
 
     return (
-        <Button onClick={() => navigate(-1)}
-                style={{
-                    position: "absolute",
-                    top: "1rem",
-                    minWidth: "auto",
-                    padding: 4,
-                }}>
+        <Button onClick={() => navigate(-1)}>
             <ArrowBackIosNewIcon/>
         </Button>
     )

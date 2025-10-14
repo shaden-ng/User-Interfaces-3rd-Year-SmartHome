@@ -1,0 +1,27 @@
+.floor-plan {
+  position: relative;
+  border: 5px double black;
+  background-color: rgb(46, 84, 218, 0.6);
+  border-radius: 15px;
+}
+
+.floor {
+  background-color: gray;
+  border: 2px dashed black;
+  border-radius: 4px;
+  position: absolute;
+}
+
+.room {
+  background-color: gold;
+  //border: 2px dashed black;
+  //border-radius: 4px;
+  position: absolute;
+}
+
+.room-name {
+  color: black;
+  //border: 2px dashed black;
+  //border-radius: 4px;
+}
+

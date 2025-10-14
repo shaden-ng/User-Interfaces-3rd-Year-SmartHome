@@ -1,8 +1,8 @@
 import {useAddFloor, useAllFloors} from "../hooks/useFloors.ts";
 import {Link} from "react-router-dom";
-import {FloorViewSmall} from "../components/Floor/FloorView/FloorViewSmall.tsx";
+import {FloorViewSmall} from "../components/floor/floorView/FloorViewSmall.tsx";
 import {useState} from "react";
-import AddFloorDialog, {type FloorFormValues} from "../components/Floor/AddFloorDialog.tsx";
+import AddFloorDialog, {type FloorFormValues} from "../components/floor/AddFloorDialog.tsx";
 
 function AllFloorPage() {
     const {floors, isLoading, error} = useAllFloors();

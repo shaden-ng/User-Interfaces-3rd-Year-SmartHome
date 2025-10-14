@@ -1,4 +1,4 @@
-import {FloorViewBig} from "../components/Floor/FloorView/FloorViewBig.tsx";
+import {FloorViewBig} from "../components/floor/floorView/FloorViewBig.tsx";
 import {useFloor, useRemoveFloor, useUpdateFloor} from "../hooks/useFloors.ts";
 import {useNavigate, useParams} from "react-router";
 import {Drawer, Button, Box, Stack} from "@mui/material";
@@ -6,8 +6,8 @@ import MenuIcon from '@mui/icons-material/Menu';
 import {useState} from "react";
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { NavigateBackButton } from "../components/NavigateBackButton.tsx";
-import EditFloorDialog from "../components/Floor/EditFloorDialog.tsx";
+import {NavigateBackButton} from "../components/NavigateBackButton.tsx";
+import EditFloorDialog from "../components/floor/EditFloorDialog.tsx";
 import type {FloorFormValues} from "../../validation/floorschema.ts";
 
 function FloorPage() {
@@ -38,7 +38,7 @@ function FloorPage() {
     };
 
     const handleEditFloor = (floor: FloorFormValues) => {
-        updateFloor({ id: id!, data: floor });
+        updateFloor({id: id!, data: floor});
         setEditFloorDialogOpen(false)
     }
 
@@ -62,22 +62,15 @@ function FloorPage() {
 
     return (
         <div>
-            <Stack sx={{
+            <div style={{
                 display: "flex",
                 justifyContent: "space-between",
             }}>
                 <NavigateBackButton/>
-                <Button onClick={toggleDrawer(true)}
-                        style={{
-                            position: "absolute",
-                            top: "1rem",
-                            right: "1rem",
-                            minWidth: "auto",
-                            padding: 4,
-                        }}>
+                <Button onClick={toggleDrawer(true)}>
                     <MenuIcon/>
                 </Button>
-            </Stack>
+            </div>
             <FloorViewBig floor={floor}></FloorViewBig>
 
             <Drawer open={open} onClose={toggleDrawer(false)} anchor="right">
