@@ -23,8 +23,8 @@ export function FloorViewBig({floor}: FloorProps) {
             <Box
                 className={"floor-plan"}
                 style={{
-                    width: FLOOR_MAX_WIDTH,
-                    height: FLOOR_MAX_HEIGHT,
+                    width: FLOOR_MAX_WIDTH + 3, // +3 for no overlapping
+                    height: FLOOR_MAX_HEIGHT + 3,
                     position: "relative", // needed for absolute children
                 }}
             >

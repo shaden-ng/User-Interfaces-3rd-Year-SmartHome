@@ -1,15 +1,6 @@
 import type {RoomFormValues} from "../../../validation/roomschema.ts";
 import {BaseRoomDialog} from "./BaseRoomDialog.tsx";
-
-const DEFAULTS = {
-    name: "New Room",
-    width: 300,
-    height: 300,
-    x: 2.5,
-    y: 2.5,
-    description: ""
-}
-
+import {ROOM_DEFAULTS} from "../../services/utils/configuration.ts";
 
 interface RoomDialogProps {
     isOpen: boolean;
@@ -23,7 +14,7 @@ function AddRoomDialog({isOpen, onAddRoom, onClose}: RoomDialogProps) {
             isOpen={isOpen}
             onSubmit={onAddRoom}
             onClose={onClose}
-            defaultValues={DEFAULTS}
+            defaultValues={ROOM_DEFAULTS}
             submitLabel="Create Room"
         />
     )

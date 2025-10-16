@@ -86,10 +86,10 @@ export function useRemoveRoom() {
 export function useUpdateRoom() {
     const queryClient = useQueryClient();
 
-    const { mutate, isPending, isError } = useMutation({
-        mutationFn: ({ id, data }: { id: string, data: NewRoomDto }) =>
+    const {mutate, isPending, isError} = useMutation({
+        mutationFn: ({id, data}: { id: string, data: NewRoomDto }) =>
             updateRoom(id, data),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ["rooms"] })
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ["rooms"]})
     });
 
     return {

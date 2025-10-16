@@ -9,8 +9,8 @@ interface RoomProps {
 }
 
 export function RoomViewBig({room}: RoomProps) {
-    // const widthPercent = (room.width / ROOM_MAX_WIDTH) * 100;
-    // const heightPercent = (room.height / ROOM_MAX_HEIGHT) * 100;
+    const widthPercent = ((room.width / ROOM_MAX_WIDTH) * 100) * 10;
+    const heightPercent = ((room.height / ROOM_MAX_HEIGHT) * 100) * 10;
     // const leftPercent = (room.x / ROOM_MAX_WIDTH) * 100;
     // const topPercent = (room.y / ROOM_MAX_HEIGHT) * 100;
     const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -24,7 +24,11 @@ export function RoomViewBig({room}: RoomProps) {
             <h2 className={"room-name"}>{room.name}</h2>
             <Box
                 className={"room-big"}
-                style={{width: ROOM_MAX_WIDTH, height: ROOM_MAX_HEIGHT}}
+                style={{
+                    width: widthPercent,
+                    height: heightPercent,
+                    maxWidth: "80vw", // for mobile
+            }}
                 onClick={handleClick}
             >
                 {/*<div className={"room"}*/}

@@ -1,15 +1,6 @@
 {
   "floors": [
     {
-      "id": "1",
-      "name": "Ground Floor",
-      "width": 300,
-      "height": 300,
-      "x": 25,
-      "y": 25,
-      "description": "this is the floor with the entrance to the house"
-    },
-    {
       "name": "3rd floor",
       "width": 500,
       "height": 300,
@@ -19,35 +10,113 @@
       "id": "2"
     },
     {
-      "name": "Test",
+      "id": "3",
+      "name": "Second Floor",
+      "width": 300,
+      "height": 300,
+      "x": 200,
+      "y": 200,
+      "description": "this is the floor with the entrance to the house"
+    },
+    {
+      "name": "Ground Floor",
       "width": 500,
       "height": 500,
       "x": 0,
       "y": 0,
-      "description": "dataaaaaaaaaaaa",
-      "id": "IalnoGz"
+      "description": "this is the floor with the entrance to the house",
+      "id": "1"
+    },
+    {
+      "name": "New Floor",
+      "width": 500,
+      "height": 500,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "id": "jmjbchN"
     }
   ],
   "rooms": [
     {
-      "id": "30",
-      "floorsId": "1",
-      "name": "Bed room",
+      "id": "10",
+      "floorsId": "3",
+      "name": "Bedroom",
       "width": 100,
       "height": 100,
-      "x": 10,
-      "y": 6,
-      "description": "main bedroom"
+      "x": 0,
+      "y": 0,
+      "description": "Vons bedroom"
+    },
+    {
+      "id": "20",
+      "floorsId": "3",
+      "name": "Bedroom",
+      "width": 100,
+      "height": 100,
+      "x": 100,
+      "y": 0,
+      "description": "Yshean and Syron's bedroom"
+    },
+    {
+      "id": "30",
+      "floorsId": "3",
+      "name": "Bedroom",
+      "width": 97,
+      "height": 150,
+      "x": 200,
+      "y": 0,
+      "description": "Parents Bedroom"
     },
     {
       "id": "40",
+      "floorsId": "3",
+      "name": "Guest room",
+      "width": 97,
+      "height": 100,
+      "x": 200,
+      "y": 150,
+      "description": "Guest Bedroom"
+    },
+    {
+      "id": "50",
+      "floorsId": "3",
+      "name": "Play Room",
+      "width": 200,
+      "height": 150,
+      "x": 0,
+      "y": 100,
+      "description": "Childrens play room"
+    },
+    {
+      "floorsId": "3",
+      "name": "Stairs",
+      "width": 150,
+      "height": 50,
+      "x": 147,
+      "y": 250,
+      "description": "Stairs to second floor",
+      "id": "60"
+    },
+    {
+      "floorsId": "3",
+      "name": "Hallway",
+      "width": 150,
+      "height": 50,
+      "x": 0,
+      "y": 250,
+      "description": "Entrance to the house",
+      "id": "70"
+    },
+    {
+      "id": "80",
       "floorsId": "2",
       "name": "Bedroom",
       "width": 100,
       "height": 200,
       "x": 52,
       "y": 0,
-      "description": "bedroom"
+      "description": "main bedroom"
     },
     {
       "floorsId": "2",
@@ -57,17 +126,87 @@
       "x": 0,
       "y": 0,
       "description": "toilet",
-      "id": "R86bcAX"
+      "id": "90"
     },
     {
-      "name": "Old Room",
-      "width": 200,
+      "name": "Living Room",
+      "width": 300,
       "height": 300,
-      "x": 1,
-      "y": 2.5,
-      "description": "this is my oldest room",
-      "floorsId": "IalnoGz",
-      "id": "X_fWFuP"
+      "x": 0,
+      "y": 0,
+      "description": "for watching tv",
+      "floorsId": "1",
+      "id": "100"
+    },
+    {
+      "name": "Kitchen",
+      "width": 300,
+      "height": 196,
+      "x": 0,
+      "y": 302,
+      "description": "for watching tv",
+      "floorsId": "1",
+      "id": "110"
+    },
+    {
+      "name": "Garage",
+      "width": 197,
+      "height": 150,
+      "x": 300,
+      "y": 0,
+      "description": "where the car is parked",
+      "floorsId": "1",
+      "id": "120"
+    },
+    {
+      "name": "Garage",
+      "width": 197,
+      "height": 150,
+      "x": 300,
+      "y": 0,
+      "description": "where the car is parked",
+      "floorsId": "1",
+      "id": "130"
+    },
+    {
+      "name": "Entrance Hall",
+      "width": 197,
+      "height": 200,
+      "x": 300,
+      "y": 150,
+      "description": "Waiting room for guests",
+      "floorsId": "1",
+      "id": "140"
+    },
+    {
+      "name": "Toilet",
+      "width": 100,
+      "height": 147,
+      "x": 300,
+      "y": 351,
+      "description": "Downstairs toilet",
+      "floorsId": "1",
+      "id": "150"
+    },
+    {
+      "name": "Stairs",
+      "width": 97,
+      "height": 147,
+      "x": 400,
+      "y": 351,
+      "description": "Stairs to second floor",
+      "floorsId": "1",
+      "id": "160"
+    },
+    {
+      "name": "New Room",
+      "width": 500,
+      "height": 300,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "floorsId": "jmjbchN",
+      "id": "HaWMseK"
     }
   ]
 }

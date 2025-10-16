@@ -44,7 +44,6 @@ export function RoomFormFields() {
             />
 
             <Stack direction="row" spacing={1}>
-                {/*TODO HOW TO DO INPUT AS NUMBER*/}
                 <TextField
                     type="number"
                     label="Width"
@@ -52,7 +51,7 @@ export function RoomFormFields() {
                     error={!!errors.width}
                     helperText={errors.width?.message}
                     slotProps={{input: {inputProps: {min: ROOM_MIN_WIDTH, max: ROOM_MAX_WIDTH}}}}
-                    {...register("width", { valueAsNumber: true })}
+                    {...register("width", {valueAsNumber: true})}
                 />
 
                 <TextField
@@ -62,7 +61,7 @@ export function RoomFormFields() {
                     error={!!errors.height}
                     helperText={errors.height?.message}
                     slotProps={{input: {inputProps: {min: ROOM_MIN_HEIGHT, max: ROOM_MAX_HEIGHT}}}}
-                    {...register("height", { valueAsNumber: true })} // <--- add valueAsNumber
+                    {...register("height", {valueAsNumber: true})}
                 />
             </Stack>
             <Stack direction="row" spacing={1}>
@@ -74,7 +73,7 @@ export function RoomFormFields() {
                     error={!!errors.x}
                     helperText={errors.x?.message}
                     slotProps={{input: {inputProps: {min: ROOM_MIN_X, max: ROOM_MAX_X}}}}
-                    {...register("x", { valueAsNumber: true })}
+                    {...register("x", {valueAsNumber: true})}
                 />
 
                 <TextField
@@ -84,7 +83,7 @@ export function RoomFormFields() {
                     error={!!errors.y}
                     helperText={errors.y?.message}
                     slotProps={{input: {inputProps: {min: ROOM_MIN_Y, max: ROOM_MAX_Y}}}}
-                    {...register("y", { valueAsNumber: true })} // <--- add valueAsNumber
+                    {...register("y", {valueAsNumber: true})}
                 />
             </Stack>
         </Stack>

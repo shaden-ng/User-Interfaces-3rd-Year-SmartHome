@@ -41,7 +41,7 @@ function AllFloorPageContent() {
                 </Button>
             </div>
             <div>
-                {[...floors].reverse().map(floor => (
+                {[...floors]/* todo .reverse()*/.map(floor => (
                     <Link to={`/floors/${floor.id}`} key={floor.id}>
                         <FloorViewSmall floor={floor}/>
                     </Link>

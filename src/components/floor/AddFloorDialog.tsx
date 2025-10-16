@@ -1,15 +1,6 @@
 import type {FloorFormValues} from "../../../validation/floorschema.ts";
 import {BaseFloorDialog} from "./BaseFloorDialog.tsx";
-
-const DEFAULTS = {
-    name: "New Floor",
-    width: 300,
-    height: 300,
-    x: 2.5,
-    y: 2.5,
-    description: ""
-}
-
+import {FLOOR_DEFAULTS} from "../../services/utils/configuration.ts";
 
 interface FloorDialogProps {
     isOpen: boolean;
@@ -23,7 +14,7 @@ function AddFloorDialog({isOpen, onAddFloor, onClose}: FloorDialogProps) {
             isOpen={isOpen}
             onSubmit={onAddFloor}
             onClose={onClose}
-            defaultValues={DEFAULTS}
+            defaultValues={FLOOR_DEFAULTS}
             submitLabel="Create Floor"
         />
     )

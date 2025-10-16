@@ -9,7 +9,7 @@ interface FloorDialogProps {
     onClose: () => void;
 }
 
-function AddFloorDialog({floor, isOpen, onEditFloor, onClose}: FloorDialogProps) {
+function EditFloorDialog({floor, isOpen, onEditFloor, onClose}: FloorDialogProps) {
     const floorValues = {
         name: floor.name,
         width: floor.width,
@@ -30,4 +30,4 @@ function AddFloorDialog({floor, isOpen, onEditFloor, onClose}: FloorDialogProps)
     )
 }
 
-export default AddFloorDialog
+export default EditFloorDialog

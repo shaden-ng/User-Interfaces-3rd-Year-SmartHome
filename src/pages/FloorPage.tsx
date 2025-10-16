@@ -1,20 +1,18 @@
 import {FloorViewBig} from "../components/floor/floorView/FloorViewBig.tsx";
 import {useFloor, useRemoveFloor, useUpdateFloor} from "../hooks/useFloors.ts";
 import {useNavigate, useParams} from "react-router";
-import {Drawer, Button, Box, Stack, Skeleton, Alert} from "@mui/material";
+import {Drawer, Button, Box, Skeleton, Alert} from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
 import {Suspense, useState} from "react";
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
 import {NavigateBackButton} from "../components/NavigateBackButton.tsx";
 import EditFloorDialog from "../components/floor/EditFloorDialog.tsx";
 import type {FloorFormValues} from "../../validation/floorschema.ts";
 import {ErrorBoundary} from "react-error-boundary";
 import {FLOOR_MAX_HEIGHT, FLOOR_MAX_WIDTH} from "../services/utils/configuration.ts";
-import AddIcon from '@mui/icons-material/Add';
 import AddRoomDialog from "../components/room/AddRoomDialog.tsx";
 import type {RoomFormValues} from "../../validation/roomschema.ts";
 import {useAddRoom} from "../hooks/useRooms.ts";
+import {DrawerContent} from "../components/DrawerContent.tsx";
 
 export function FloorPage() {
     return (
@@ -31,34 +29,34 @@ function FloorPageContent() {
     const {floor} = useFloor(id!);
     const {removeFloor} = useRemoveFloor();
     const {updateFloor} = useUpdateFloor();
-    const [open, setOpen] = useState(false);
+    const [open, setOpenMenu] = useState(false);
     const navigate = useNavigate();
     const [isEditFloorDialogOpen, setEditFloorDialogOpen] = useState(false)
     const {addNewRoom} = useAddRoom(floor.id);
     const [isAddRoomDialogOpen, setAddRoomDialogOpen] = useState(false);
 
-    const toggleDrawer = (newOpen: boolean) => () => {
-        setOpen(newOpen);
+    const toggleMenuDrawer = (newOpen: boolean) => () => {
+        setOpenMenu(newOpen);
     };
 
     const handleDeleteFloor = () => {
         removeFloor(floor.id);
-        setOpen(false);
+        setOpenMenu(false);
         navigate(-1); // redirect to previous page
     };
 
     const openEditFloorDialog = () => {
-        setOpen(false);
+        setOpenMenu(false);
         setEditFloorDialogOpen(true)
     };
 
     const openAddRoomDialog = () => {
-        setOpen(false);
+        setOpenMenu(false);
         setAddRoomDialogOpen(true)
     };
 
-    const handleEditFloor = (floor: FloorFormValues) => {
-        updateFloor({id: id!, data: floor});
+    const handleEditFloor = (updatedFloor: FloorFormValues) => {
+        updateFloor({id: id!, data: updatedFloor,});
         setEditFloorDialogOpen(false)
     }
 
@@ -68,27 +66,6 @@ function FloorPageContent() {
         setAddRoomDialogOpen(false)
     }
 
-    const DrawerContent = (
-        <Box sx={{width: 150, padding: 2}}>
-            <Stack spacing={2}> {/* spacing adds vertical gap */}
-                <Box sx={{display: "flex", justifyContent: "flex-end"}}>
-                    <Button onClick={toggleDrawer(false)}>
-                        <MenuIcon/>
-                    </Button>
-                </Box>
-                <Button variant="outlined" color="secondary" onClick={openAddRoomDialog}>
-                    <AddIcon/>
-                </Button>
-                <Button variant="outlined" color="primary" onClick={openEditFloorDialog}>
-                    <EditIcon/>
-                </Button>
-                <Button variant="contained" color="error" onClick={handleDeleteFloor}>
-                    <DeleteIcon/>
-                </Button>
-            </Stack>
-        </Box>
-    );
-
     return (
         <div>
             <div style={{
@@ -96,14 +73,26 @@ function FloorPageContent() {
                 justifyContent: "space-between",
             }}>
                 <NavigateBackButton/>
-                <Button onClick={toggleDrawer(true)}>
+                <Button
+                    onClick={toggleMenuDrawer(true)}
+                    className={"menu-buttons"}
+                    sx={{
+                        border: "3px solid #007bff"
+                    }}
+                >
                     <MenuIcon/>
                 </Button>
             </div>
             <FloorViewBig floor={floor}></FloorViewBig>
 
-            <Drawer open={open} onClose={toggleDrawer(false)} anchor="right">
-                {DrawerContent}
+            <Drawer open={open} onClose={toggleMenuDrawer(false)} anchor="right">
+                <DrawerContent
+                    onclick={toggleMenuDrawer(false)}
+                    openAddDialog={openAddRoomDialog}
+                    openEditDialog={openEditFloorDialog}
+                    handleDelete={handleDeleteFloor}
+                >
+                </DrawerContent>
             </Drawer>
 
             <EditFloorDialog

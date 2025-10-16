@@ -9,8 +9,8 @@ interface RoomDialogProps {
     onClose: () => void;
 }
 
-function AddFloorDialog({room, isOpen, onEditRoom, onClose}: RoomDialogProps) {
-    const floorValues = {
+function EditRoomDialog({room, isOpen, onEditRoom, onClose}: RoomDialogProps) {
+    const roomValues = {
         name: room.name,
         width: room.width,
         height: room.height,
@@ -24,10 +24,10 @@ function AddFloorDialog({room, isOpen, onEditRoom, onClose}: RoomDialogProps) {
             isOpen={isOpen}
             onSubmit={onEditRoom}
             onClose={onClose}
-            defaultValues={floorValues}
-            submitLabel="Update Floor"
+            defaultValues={roomValues}
+            submitLabel="Update Room"
         />
     )
 }
 
-export default AddFloorDialog
+export default EditRoomDialog
