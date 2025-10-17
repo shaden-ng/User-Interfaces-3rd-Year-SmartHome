@@ -8,7 +8,6 @@ import AddFloorDialog from "../components/floor/AddFloorDialog.tsx";
 import {Alert, Box, Skeleton, Button} from "@mui/material";
 
 export function AllFloorPage() {
-
     return (
         <ErrorBoundary fallback={<ErrorFallback/>}>
             <Suspense fallback={<FloorsFallback/>}>

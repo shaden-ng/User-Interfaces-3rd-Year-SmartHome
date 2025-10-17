@@ -67,7 +67,7 @@ function FloorPageContent() {
     }
 
     return (
-        <div>
+        <div style={{marginTop: "5rem"}}>
             <div style={{
                 display: "flex",
                 justifyContent: "space-between",
