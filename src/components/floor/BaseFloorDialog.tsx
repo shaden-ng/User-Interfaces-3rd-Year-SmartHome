@@ -44,7 +44,7 @@ export function BaseFloorDialog({
                         </Button>
                         <Button
                             onClick={onClose}
-                            variant="contained"
+                            variant="outlined"
                             color="secondary"
                             type="reset"
                             disabled={isSubmitting}

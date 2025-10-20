@@ -26,15 +26,6 @@
       "y": 0,
       "description": "this is the floor with the entrance to the house",
       "id": "1"
-    },
-    {
-      "name": "New Floor",
-      "width": 500,
-      "height": 500,
-      "x": 0,
-      "y": 0,
-      "description": "",
-      "id": "jmjbchN"
     }
   ],
   "rooms": [
@@ -197,16 +188,6 @@
       "description": "Stairs to second floor",
       "floorsId": "1",
       "id": "160"
-    },
-    {
-      "name": "New Room",
-      "width": 500,
-      "height": 500,
-      "x": 0,
-      "y": 0,
-      "description": "",
-      "floorsId": "jmjbchN",
-      "id": "HaWMseK"
     }
   ]
 }

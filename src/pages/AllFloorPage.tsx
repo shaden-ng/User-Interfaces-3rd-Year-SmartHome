@@ -58,10 +58,10 @@ function AllFloorPageContent() {
 
 function FloorsFallback() {
     return (
-        <Box display="flex" justifyContent="center" flexWrap="wrap" sx={{minHeight: 250}}>
+        <Box display="flex" flexDirection="column" gap={2} justifyContent="center" flexWrap="wrap" sx={{minHeight: 250}}>
             {Array.from({length: 3}).map((_, i) => (
                 <Box key={i} sx={{width: 260}}>
-                    <Skeleton variant="rounded" width={260} height={60}/>
+                    <Skeleton variant="rounded" width={260} height={80}/>
                 </Box>
             ))}
         </Box>

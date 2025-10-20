@@ -1,5 +1,5 @@
 import {FloorViewBig} from "../components/floor/floorView/FloorViewBig.tsx";
-import {useFloor, useRemoveFloor, useUpdateFloor} from "../hooks/useFloors.ts";
+import {useAllFloors, useFloor, useRemoveFloor, useUpdateFloor} from "../hooks/useFloors.ts";
 import {useNavigate, useParams} from "react-router";
 import {Drawer, Button, Box, Skeleton, Alert} from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
@@ -13,6 +13,9 @@ import AddRoomDialog from "../components/room/AddRoomDialog.tsx";
 import type {RoomFormValues} from "../../validation/roomschema.ts";
 import {useAddRoom} from "../hooks/useRooms.ts";
 import {DrawerContent} from "../components/DrawerContent.tsx";
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { Link as RouterLink } from "react-router-dom"; // avoid confusion with MUI Button
 
 export function FloorPage() {
     return (
@@ -34,6 +37,11 @@ function FloorPageContent() {
     const [isEditFloorDialogOpen, setEditFloorDialogOpen] = useState(false)
     const {addNewRoom} = useAddRoom(floor.id);
     const [isAddRoomDialogOpen, setAddRoomDialogOpen] = useState(false);
+    const { floors: allFloors } = useAllFloors();
+
+    const currentIndex = allFloors.findIndex(f => f.id === floor.id);
+    const prevFloor = currentIndex > 0 ? allFloors[currentIndex - 1] : null;
+    const nextFloor = currentIndex < allFloors.length - 1 ? allFloors[currentIndex + 1] : null;
 
     const toggleMenuDrawer = (newOpen: boolean) => () => {
         setOpenMenu(newOpen);
@@ -83,7 +91,50 @@ function FloorPageContent() {
                     <MenuIcon/>
                 </Button>
             </div>
+
             <FloorViewBig floor={floor}></FloorViewBig>
+
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "1rem" }}>
+                {prevFloor ? (
+                    <Button
+                        component={RouterLink}
+                        to={`/floors/${prevFloor.id}`}
+                        variant="outlined"
+                        startIcon={<ArrowBackIcon />}
+                        sx={{
+                            border: "2px solid #007bff",
+                            color: "#007bff",
+                            textTransform: "none",
+                            "&:hover": {
+                                backgroundColor: "#e3f2fd",
+                                borderColor: "#007bff"
+                            }
+                        }}
+                    >
+                        Previous
+                    </Button>
+                ) : <div />} {/* empty div to maintain spacing */}
+
+                {nextFloor ? (
+                    <Button
+                        component={RouterLink}
+                        to={`/floors/${nextFloor.id}`}
+                        variant="outlined"
+                        endIcon={<ArrowForwardIcon />}
+                        sx={{
+                            border: "2px solid #007bff",
+                            color: "#007bff",
+                            textTransform: "none",
+                            "&:hover": {
+                                backgroundColor: "#e3f2fd",
+                                borderColor: "#007bff"
+                            }
+                        }}
+                    >
+                        Next
+                    </Button>
+                ) : <div />}
+            </div>
 
             <Drawer open={open} onClose={toggleMenuDrawer(false)} anchor="right">
                 <DrawerContent

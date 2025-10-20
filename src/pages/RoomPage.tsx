@@ -22,7 +22,7 @@ export function RoomPage() {
 }
 
 function RoomPageContent() {
-    const { floorsId, id } = useParams<{ floorsId: string; id: string }>();
+    const {floorsId, id} = useParams<{ floorsId: string; id: string }>();
     const {room} = useRoom(id!);
     const [open, setOpenMenu] = useState(false);
     const navigate = useNavigate();
@@ -61,7 +61,7 @@ function RoomPageContent() {
     }
 
     function openAddSmartDeviceDialog() {
-    // todo
+        // todo
     }
 
     return (
@@ -71,7 +71,12 @@ function RoomPageContent() {
                 justifyContent: "space-between",
             }}>
                 <NavigateBackButton/>
-                <Button onClick={toggleMenuDrawer(true)}>
+                <Button
+                    onClick={toggleMenuDrawer(true)}
+                    className={"menu-buttons"}
+                    sx={{
+                        border: "3px solid #007bff"
+                    }}>
                     <MenuIcon/>
                 </Button>
             </div>
