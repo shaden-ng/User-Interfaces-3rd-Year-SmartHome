@@ -97,7 +97,6 @@ function RoomPageContent() {
                 onEditRoom={handleEditRoom}
                 onClose={() => setEditRoomDialogOpen(false)}>
             </EditRoomDialog>
-
         </div>
     )
 }
