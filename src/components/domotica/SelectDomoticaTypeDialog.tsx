@@ -1,6 +1,10 @@
 import {Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import type {DomoticaFormValues} from "../../../validation/domoticaschema.ts";
 import { useState } from "react";
+import LightOutlinedIcon from '@mui/icons-material/LightOutlined';
+import SensorDoorOutlinedIcon from '@mui/icons-material/SensorDoorOutlined';
+import AudiotrackIcon from '@mui/icons-material/Audiotrack';
+import DeviceThermostatIcon from '@mui/icons-material/DeviceThermostat';
 
 interface SelectDomoticaTypeDialogProps {
     isOpen: boolean
@@ -23,10 +27,10 @@ export function SelectDomoticaTypeDialog({isOpen, onSubmit, onClose }: SelectDom
                         label="Device Type"
                         onChange={(e) => setType(e.target.value as DomoticaFormValues["type"])}
                     >
-                        <MenuItem value="light-switch">Light Switch</MenuItem>
-                        <MenuItem value="heater">Heater</MenuItem>
-                        <MenuItem value="door-lock">Door Lock</MenuItem>
-                        <MenuItem value="audio">Audio</MenuItem>
+                        <MenuItem value="light-switch"><LightOutlinedIcon/></MenuItem>
+                        <MenuItem value="heater"><DeviceThermostatIcon/></MenuItem>
+                        <MenuItem value="door-lock"><SensorDoorOutlinedIcon/></MenuItem>
+                        <MenuItem value="audio"><AudiotrackIcon/></MenuItem>
                     </Select>
                 </FormControl>
             </DialogContent>

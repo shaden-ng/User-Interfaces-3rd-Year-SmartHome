@@ -17,7 +17,7 @@ interface DomoticaDialogProps {
 }
 
 function AddDomoticaDialog({isOpen, onAddDomotica, onClose}: DomoticaDialogProps) {
-    const [type, setType] = useState<DomoticaFormValues["type"]>("light-switch");
+    const [type, setType] = useState<DomoticaFormValues["type"]>("heater");
 
     const defaultValuesByType: Record<DomoticaFormValues["type"], DomoticaFormValues> = {
         "light-switch": {
