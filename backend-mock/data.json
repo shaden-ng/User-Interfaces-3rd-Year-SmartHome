@@ -189,5 +189,68 @@
       "floorsId": "1",
       "id": "160"
     }
+  ],
+  "domoticas": [
+    {
+      "roomsId": "90",
+      "name": "sdsd",
+      "description": "sdsd",
+      "upcCode": 4488950828384,
+      "x": 46.51162584386312,
+      "y": 26.421014176331383,
+      "type": "light-switch",
+      "isOn": true,
+      "brightness": 100,
+      "id": 7
+    },
+    {
+      "roomsId": "80",
+      "name": "my heater",
+      "description": "ffdfdffdf",
+      "upcCode": 5468789516198,
+      "x": 47.539373796408555,
+      "y": 21.7478912066538,
+      "type": "heater",
+      "temperature": 10,
+      "id": 8
+    },
+    {
+      "roomsId": "80",
+      "name": "my door",
+      "description": "door of a room",
+      "upcCode": 8787899988929,
+      "x": 0.2952785986844551,
+      "y": 68.37487392198854,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": false,
+      "id": 9
+    },
+    {
+      "roomsId": "80",
+      "name": "dsdsd",
+      "description": "",
+      "upcCode": 9999999999999,
+      "x": 59.350397595839574,
+      "y": 48.285588815913464,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": true,
+      "id": 10
+    }
+  ],
+  "playlists": [
+    {
+      "name": "classic"
+    },
+    {
+      "name": "rock"
+    },
+    {
+      "name": "jazz"
+    },
+    {
+      "name": "rap"
+    }
   ]
 }

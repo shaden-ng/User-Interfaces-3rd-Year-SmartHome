@@ -1,8 +1,10 @@
+import type {Playlist} from "./playlist.ts";
+
 export type DomoticaType = "light-switch" | "heater" |"door-lock" | "audio";
 
 export type BaseControl = {
     id: number
-    roomId: string
+    roomsId: string
     type: DomoticaType
     name: string
     description: string
@@ -26,13 +28,13 @@ export type HeaterControl = BaseControl & {
 export type DoorLockControl = BaseControl & {
     type: "door-lock"
     isLocked: boolean
-    isOpen: false
+    isOpen: boolean
 }
 
 export type AudioControl = BaseControl & {
     type: "audio"
     volume: number
-    playlist: string
+    playlist: Playlist
 }
 
 export type DomoticaControl =

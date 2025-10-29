@@ -11,7 +11,7 @@ import {
 } from "../src/services/utils/configuration";
 
 export const baseDomoticaSchema = z.object({
-    // type
+    roomsId: z.string(),
     name: z.string()
         .min(MIN_NAME_LENGTH, `Min ${MIN_NAME_LENGTH} characters`)
         .max(MAX_NAME_LENGTH, `Max ${MAX_NAME_LENGTH} characters`),

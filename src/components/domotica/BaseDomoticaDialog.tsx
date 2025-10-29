@@ -3,36 +3,44 @@ import {FormProvider, type SubmitHandler, useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Button, Dialog, DialogActions, DialogContent} from "@mui/material";
 import {DomoticaFormFields} from "./DomoticaFormFields.tsx";
+import type {DomoticaType} from "../../model/baseControl.ts";
+import {useEffect} from "react";
 
 interface BaseDomoticaDialogProps {
     isOpen: boolean
     onSubmit: SubmitHandler<DomoticaFormValues>;
     onClose: () => void
     defaultValues: DomoticaFormValues
-    submitLabel: string
+    type: DomoticaType
 }
 
 export function BaseDomoticaDialog({
-                                   isOpen,
-                                   onSubmit,
-                                   onClose,
-                                   defaultValues,
-                                   submitLabel,
-                               }: BaseDomoticaDialogProps) {
+                                       isOpen,
+                                       onSubmit,
+                                       onClose,
+                                       defaultValues,
+                                       type
+                                   }: BaseDomoticaDialogProps) {
     const methods = useForm<DomoticaFormValues>({
         resolver: zodResolver(domoticaControlSchema),
         defaultValues,
     })
 
-    const { handleSubmit, formState: { isSubmitting } } = methods
+    const {handleSubmit, formState: {isSubmitting}, reset} = methods;
+
+    // reset form values when type changes
+    useEffect(() => {
+        if (isOpen) {
+            reset(defaultValues);
+        }
+    }, [isOpen, type, reset, defaultValues]);
 
     return (
         <Dialog open={isOpen} onClose={onClose}>
             <FormProvider {...methods}>
                 <form onSubmit={handleSubmit(onSubmit)} noValidate>
                     <DialogContent>
-                        {/*<RoomFormFields/>*/}
-                        <DomoticaFormFields/>
+                        <DomoticaFormFields type={type}/>
                     </DialogContent>
                     <DialogActions>
                         <Button
@@ -41,7 +49,7 @@ export function BaseDomoticaDialog({
                             type="submit"
                             disabled={isSubmitting}
                         >
-                            {submitLabel}
+                            Create Domotica
                         </Button>
                         <Button
                             onClick={onClose}

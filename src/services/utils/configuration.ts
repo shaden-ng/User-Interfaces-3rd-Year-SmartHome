@@ -72,7 +72,7 @@ export const LIGHT_SWITCH_DEFAULT_BRIGHTNESS = 100
 
 export const HEATER_DEFAULT_VALUE = 16
 
-export const DOOR_LOCK_DEFAULT_VALUE = false
+export const DOOR_LOCK_DEFAULT_VALUE = true
 
 export const AUDIO_DEFAULT_VOLUME = 0
 export const AUDIO_DEFAULT_PLAYLIST = "classic"

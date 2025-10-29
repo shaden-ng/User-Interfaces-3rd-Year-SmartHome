@@ -13,6 +13,7 @@ export function RoomViewSmall({room, floor}: RoomProps) {
     const heightPercent = (room.height / floor.height) * 100;
     const leftPercent = (room.x / floor.width) * 100;
     const topPercent = (room.y / floor.height) * 100;
+    // const {domoticas} = useGetDomoticasByRoomsId(room.id);
 
     return (
         <Link to={`/floors/${floor.id}/rooms/${room.id}`}>
@@ -23,6 +24,7 @@ export function RoomViewSmall({room, floor}: RoomProps) {
                 left: `${leftPercent}%`,
             }}>
                 <h3 className={"room-name"}>{room.name}</h3>
+                {/*TODO show domoticas*/}
             </Box>
         </Link>
     )

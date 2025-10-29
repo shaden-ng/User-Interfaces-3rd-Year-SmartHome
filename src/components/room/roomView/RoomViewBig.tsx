@@ -5,8 +5,9 @@ import {ROOM_MAX_HEIGHT, ROOM_MAX_WIDTH} from "../../../services/utils/configura
 import React, {useState} from 'react';
 import AddDomoticaDialog from "../../domotica/AddDomoticaDialog.tsx";
 import type {DomoticaFormValues} from "../../../../validation/domoticaschema.ts";
-import {useAddDomotica} from "../../../hooks/useDomoticas.ts";
+import {useAddDomotica, useGetDomoticasByRoomsId} from "../../../hooks/useDomoticas.ts";
 import {SelectDomoticaTypeDialog} from "../../domotica/SelectDomoticaTypeDialog.tsx";
+import {DomoticaIcon} from "../../domotica/domoticaView/DomoticaView.tsx";
 
 interface RoomProps {
     room: Room
@@ -16,25 +17,33 @@ export function RoomViewBig({room}: RoomProps) {
     const widthPercent = ((room.width / ROOM_MAX_WIDTH) * 100) * 10;
     const heightPercent = ((room.height / ROOM_MAX_HEIGHT) * 100) * 10;
     const [isSelectDomoticaTypeDialogOpen, setSelectDomoticaTypeDialogOpen] = useState(false);
-    const {isPending: isPendingAddDomotica, isError: isErrorAddDomotica, addNewDomotica} = useAddDomotica()
+    const {isPending: isPendingAddDomotica, isError: isErrorAddDomotica, addNewDomotica} = useAddDomotica(room.id)
     const [isAddDomoticaDialogOpen, setAddDomoticaDialogOpen] = useState(false);
+    const [selectedType, setSelectedType] = useState<DomoticaFormValues["type"]>("light-switch");
+    const {domoticas} = useGetDomoticasByRoomsId(room.id);
+    const [clickXPercent, setClickXPercent] = useState(0);
+    const [clickYPercent, setClickYPercent] = useState(0);
 
-    if (isPendingAddDomotica) return <div>Adding floor...</div>;
-    if (isErrorAddDomotica) return <div>Error adding floor!</div>;
+    if (isPendingAddDomotica) return <div>Adding domotica...</div>;
+    if (isErrorAddDomotica) return <div>Error adding domotica!</div>;
 
     const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
-        const x = event.clientX;
-        const y = event.clientY;
-        console.log(`Clicked at X: ${x}, Y: ${y}`);
+        const rect = event.currentTarget.getBoundingClientRect();
+        const xPercent = ((event.clientX - rect.left) / rect.width) * 100;
+        const yPercent = ((event.clientY - rect.top) / rect.height) * 100;
+
+        setClickXPercent(xPercent);
+        setClickYPercent(yPercent);
         setSelectDomoticaTypeDialogOpen(true)
     };
 
     function handleAddDomotica(domotica: DomoticaFormValues) {
-        addNewDomotica({...domotica, roomId: room.id})
+        addNewDomotica({...domotica, roomsId: room.id, x: clickXPercent, y: clickYPercent})
         setAddDomoticaDialogOpen(false)
     }
 
-    function handleSelectDomotica() {
+    function handleSelectDomotica(type: DomoticaFormValues["type"]) {
+        setSelectedType(type);
         setSelectDomoticaTypeDialogOpen(false);
         setAddDomoticaDialogOpen(true);
     }
@@ -47,13 +56,15 @@ export function RoomViewBig({room}: RoomProps) {
                 style={{
                     width: widthPercent,
                     height: heightPercent,
-                    maxWidth: "80vw", // for mobile
-            }}
+                    maxWidth: "80vw",
+                    position: "relative",
+                }}
                 onClick={handleClick}
             >
-                {/*<div className={"room"}*/}
-                {/*     style={{width: widthPercent, height: heightPercent, top: topPercent, left: leftPercent}}>*/}
-                {/*</div>*/}
+                {/* Render domoticas inside the room */}
+                {domoticas.map((domotica) => (
+                    <DomoticaIcon key={domotica.id} domotica={domotica}/>
+                ))}
             </Box>
 
             <SelectDomoticaTypeDialog
@@ -65,8 +76,10 @@ export function RoomViewBig({room}: RoomProps) {
             <AddDomoticaDialog
                 isOpen={isAddDomoticaDialogOpen}
                 onAddDomotica={handleAddDomotica}
-                onClose={() => setAddDomoticaDialogOpen(false)}>
-            </AddDomoticaDialog>
+                onClose={() => setAddDomoticaDialogOpen(false)}
+                type={selectedType}
+                roomId={room.id}
+            ></AddDomoticaDialog>
         </div>
     )
 }
