@@ -60,10 +60,6 @@ function RoomPageContent() {
         navigate(-1);
     }
 
-    function openAddSmartDeviceDialog() {
-        // todo
-    }
-
     return (
         <div style={{marginTop: "5rem"}}>
             <div style={{

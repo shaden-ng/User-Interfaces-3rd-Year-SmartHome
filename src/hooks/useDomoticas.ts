@@ -2,7 +2,7 @@ import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-que
 import type {DomoticaControl, NewDomoticaDto} from "../model/baseControl.ts";
 import {
     addDomotica,
-    getDomotica, getDomoticasByRoomsId,
+    getDomotica, getDomoticaByRoomIdAndPosition, getDomoticasByRoomsId,
     removeDomotica,
     updateDomotica
 } from "../services/api/domoticaServices.ts";
@@ -17,6 +17,16 @@ export function useGetDomoticasByRoomsId(roomsId: string) {
     return {
         domoticas: domoticas
     };
+}
+
+
+export function useGetDomoticaByRoomIdAndPosition(roomsId: string, x: number, y: number ) {
+    const {data: domotica} = useSuspenseQuery<DomoticaControl | null>({
+        queryKey: ["DomoticaByPosition", roomsId, x, y],
+        queryFn: () => getDomoticaByRoomIdAndPosition(roomsId, x, y),
+    })
+
+    return { selectedDomotica: domotica };
 }
 
 export function useDomotica(id: string) {
@@ -76,7 +86,9 @@ export function useUpdateDomotica() {
     const {mutate, isPending, isError} = useMutation({
         mutationFn: ({id, data}: { id: string, data: NewDomoticaDto }) =>
             updateDomotica(id, data),
-        onSuccess: () => queryClient.invalidateQueries({queryKey: ["domoticas"]}), // refresh domoticas list
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["DomoticasByRooms"]});
+        },
     });
 
     return {

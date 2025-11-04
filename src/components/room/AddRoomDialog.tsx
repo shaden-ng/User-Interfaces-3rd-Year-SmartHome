@@ -15,7 +15,7 @@ function AddRoomDialog({isOpen, onAddRoom, onClose}: RoomDialogProps) {
             onSubmit={onAddRoom}
             onClose={onClose}
             defaultValues={ROOM_DEFAULTS}
-            submitLabel="Create Room"
+            submitLabel="Add Room"
         />
     )
 }

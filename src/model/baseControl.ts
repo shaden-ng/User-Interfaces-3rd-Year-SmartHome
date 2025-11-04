@@ -3,7 +3,7 @@ import type {Playlist} from "./playlist.ts";
 export type DomoticaType = "light-switch" | "heater" |"door-lock" | "audio";
 
 export type BaseControl = {
-    id: number
+    id: string
     roomsId: string
     type: DomoticaType
     name: string

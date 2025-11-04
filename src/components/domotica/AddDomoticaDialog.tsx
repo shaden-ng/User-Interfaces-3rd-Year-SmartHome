@@ -62,7 +62,9 @@ function AddDomoticaDialog({isOpen, onAddDomotica, onClose, type, roomId}: Domot
             x: 2,
             y: 2,
             volume: AUDIO_DEFAULT_VOLUME,
-            playlist: AUDIO_DEFAULT_PLAYLIST, // fallback
+            playlist: {
+                name: AUDIO_DEFAULT_PLAYLIST
+            }
         },
     }
 
@@ -75,6 +77,7 @@ function AddDomoticaDialog({isOpen, onAddDomotica, onClose, type, roomId}: Domot
                 onClose={onClose}
                 defaultValues={defaultValuesByType[type]}
                 type={type}
+                submitLabel={"Add Domotica"}
             />
         </>
     )

@@ -9,6 +9,7 @@ import {
     MAX_NAME_LENGTH,
     MIN_NAME_LENGTH,
 } from "../src/services/utils/configuration";
+import {playlistSchema} from "./playlistschema.ts";
 
 export const baseDomoticaSchema = z.object({
     roomsId: z.string(),
@@ -44,7 +45,7 @@ const doorLockControlSchema = baseDomoticaSchema.extend({
 const audioControlSchema = baseDomoticaSchema.extend({
     type: z.literal("audio"),
     volume: z.number().min(AUDIO_MIN_VOLUME).max(AUDIO_MAX_VOLUME),
-    playlist: z.string(),
+    playlist: playlistSchema,
 })
 
 // Discriminated union schema for any DomoticaControl

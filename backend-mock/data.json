@@ -237,6 +237,32 @@
       "isLocked": false,
       "isOpen": true,
       "id": 10
+    },
+    {
+      "roomsId": "80",
+      "name": "test",
+      "description": "fsfsfss",
+      "upcCode": 5161516165151,
+      "x": 76.57479228484976,
+      "y": 67.63082632546724,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": true,
+      "id": 11
+    },
+    {
+      "roomsId": "80",
+      "name": "xcccx",
+      "description": "xcxcxcxc",
+      "upcCode": 6226461515617,
+      "x": 34.84252171017086,
+      "y": 83.50384171792162,
+      "type": "audio",
+      "volume": 1,
+      "playlist": {
+        "name": "classic"
+      },
+      "id": 12
     }
   ],
   "playlists": [

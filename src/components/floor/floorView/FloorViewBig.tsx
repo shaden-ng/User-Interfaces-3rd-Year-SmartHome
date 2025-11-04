@@ -31,7 +31,7 @@ export function FloorViewBig({floor}: FloorProps) {
                 <h3 className={"floor-name"}
                     style={{
                         position: "absolute",
-                        top: floor.y - 30, // place above floor (adjust -25 as needed)
+                        top: floor.y - 30, // place above floor
                         left: floor.x,
                         margin: 0,
                     }}

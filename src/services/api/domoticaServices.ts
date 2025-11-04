@@ -7,9 +7,15 @@ export async function getDomoticasByRoomsId(roomsId: string) {
 }
 
 export async function getDomotica(id: string) {
-    const {data: domoticas} = await axios.get<DomoticaControl>(`/domoticas/${id}`);
-    return domoticas;
+    const {data: domotica} = await axios.get<DomoticaControl>(`/domoticas/${id}`);
+    return domotica;
 }
+
+export async function getDomoticaByRoomIdAndPosition(roomsId: string, x: number, y: number) {
+    const {data: domotica} = await axios.get<DomoticaControl[]>(`/domoticas?roomsId=${roomsId}&x=${x}&y=${y}`);
+    return domotica.length > 0 ? domotica[0] : null;
+}
+
 
 export async function addDomotica(domotica: NewDomoticaDto) {
     const {data: newDomotica} = await axios.post<DomoticaControl>(`/domoticas`, domotica);

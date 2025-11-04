@@ -12,6 +12,7 @@ interface BaseDomoticaDialogProps {
     onClose: () => void
     defaultValues: DomoticaFormValues
     type: DomoticaType
+    submitLabel: string
 }
 
 export function BaseDomoticaDialog({
@@ -19,7 +20,8 @@ export function BaseDomoticaDialog({
                                        onSubmit,
                                        onClose,
                                        defaultValues,
-                                       type
+                                       type,
+                                       submitLabel
                                    }: BaseDomoticaDialogProps) {
     const methods = useForm<DomoticaFormValues>({
         resolver: zodResolver(domoticaControlSchema),
@@ -40,7 +42,7 @@ export function BaseDomoticaDialog({
             <FormProvider {...methods}>
                 <form onSubmit={handleSubmit(onSubmit)} noValidate>
                     <DialogContent>
-                        <DomoticaFormFields type={type}/>
+                        <DomoticaFormFields type={type} key={type}/>
                     </DialogContent>
                     <DialogActions>
                         <Button
@@ -49,7 +51,7 @@ export function BaseDomoticaDialog({
                             type="submit"
                             disabled={isSubmitting}
                         >
-                            Create Domotica
+                            {submitLabel}
                         </Button>
                         <Button
                             onClick={onClose}

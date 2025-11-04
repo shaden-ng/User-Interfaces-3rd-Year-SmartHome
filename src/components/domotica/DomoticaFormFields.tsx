@@ -171,9 +171,20 @@ export function DomoticaFormFields({type}: { type: DomoticaType }) {
                             />
                         )}/>
                     <Controller
-                        name="playlist"
+                        name="playlist.name"
                         control={control}
-                        render={({field}) => <TextField {...field} label="Playlist"/>}
+                        render={({field}) => (
+                            <TextField
+                                {...field}
+                                value={field.value}
+                                label="Playlist Name"
+                                fullWidth
+                                // @ts-ignore
+                                error={!!errors.playlist?.name}
+                                // @ts-ignore
+                                helperText={errors.playlist?.name?.message}
+                            />
+                        )}
                     />
                 </Stack>
             );
