@@ -82,6 +82,16 @@ export function DomoticaFormFields({type}: { type: DomoticaType }) {
             return (
                 <Stack spacing={2}>
                     {commonFields}
+                        <Controller
+                            name="isOn"
+                            control={control}
+                            render={({field}) => (
+                                <FormControlLabel
+                                    control={<Checkbox {...field} checked={field.value}/>}
+                                    label="ON"
+                                />
+                            )}
+                        />
                     <Controller
                         name="brightness"
                         control={control}

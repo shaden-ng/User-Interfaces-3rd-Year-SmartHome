@@ -211,7 +211,7 @@
       "x": 47.539373796408555,
       "y": 21.7478912066538,
       "type": "heater",
-      "temperature": 10,
+      "temperature": 20,
       "id": 8
     },
     {
@@ -263,6 +263,175 @@
         "name": "classic"
       },
       "id": 12
+    },
+    {
+      "roomsId": "80",
+      "name": "ssds",
+      "description": "dsdsdsd",
+      "upcCode": 6865858528956,
+      "x": 70.7677191001069,
+      "y": 27.948287844331293,
+      "type": "light-switch",
+      "isOn": true,
+      "brightness": 10,
+      "id": 13
+    },
+    {
+      "roomsId": "80",
+      "name": "dsdsdsdsd",
+      "description": "k;l;;l;;;k,k,",
+      "upcCode": 6655151525527,
+      "x": 15.15748204445249,
+      "y": 46.05344602634956,
+      "type": "light-switch",
+      "isOn": true,
+      "brightness": 100,
+      "id": 14
+    },
+    {
+      "roomsId": "140",
+      "name": "Chandelier",
+      "description": "chandelier in the middle of entrance hall",
+      "upcCode": 2165462318945,
+      "x": 47.985893687886325,
+      "y": 49.27765227794186,
+      "type": "light-switch",
+      "isOn": true,
+      "brightness": 50,
+      "id": 15
+    },
+    {
+      "roomsId": "140",
+      "name": "Front Door",
+      "description": "Main door to get inside the house",
+      "upcCode": 5146146849195,
+      "x": 99.34540872578359,
+      "y": 46.05344602634956,
+      "type": "door-lock",
+      "isLocked": true,
+      "isOpen": false,
+      "id": 16
+    },
+    {
+      "roomsId": "140",
+      "name": "Door",
+      "description": "door that leads to garage",
+      "upcCode": 6849151646151,
+      "x": 46.97884437341774,
+      "y": 0.91455850405743,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": false,
+      "id": 17
+    },
+    {
+      "roomsId": "140",
+      "name": "Toilet Door",
+      "description": "Door in the entrance hall that leads tot the toilet",
+      "upcCode": 5955186146846,
+      "x": 23.564947812023405,
+      "y": 98.8808253793618,
+      "type": "door-lock",
+      "isLocked": true,
+      "isOpen": false,
+      "id": 18
+    },
+    {
+      "roomsId": "140",
+      "name": "Kitchen door",
+      "description": "Door that leads to the kitchen",
+      "upcCode": 9151956995965,
+      "x": 0.6545759078633471,
+      "y": 85.98400037299261,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": true,
+      "id": 19
+    },
+    {
+      "roomsId": "140",
+      "name": "Living Room Door",
+      "description": "Door that leads to living room",
+      "upcCode": 6541219565555,
+      "x": 0.15105125062906008,
+      "y": 25.468129189260296,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": true,
+      "id": 20
+    },
+    {
+      "roomsId": "140",
+      "name": "Jukebox",
+      "description": "Music box to keep quests entertained",
+      "upcCode": 8448449844494,
+      "x": 72.65860189236638,
+      "y": 0.6665426385503304,
+      "type": "audio",
+      "volume": 10,
+      "playlist": {
+        "name": "HipHop"
+      },
+      "id": 21
+    },
+    {
+      "roomsId": "140",
+      "name": "Heater",
+      "description": "Main heater of the room that fixes the temperature",
+      "upcCode": 8448425188451,
+      "x": 6.69687179467479,
+      "y": 36.87685900258688,
+      "type": "heater",
+      "temperature": 10,
+      "id": 22
+    },
+    {
+      "roomsId": "160",
+      "name": "Stair Light",
+      "description": "",
+      "upcCode": 8545481515112,
+      "x": 5.375241252523755,
+      "y": 47.33764946886889,
+      "type": "light-switch",
+      "isOn": true,
+      "brightness": 10,
+      "id": 23
+    },
+    {
+      "roomsId": "160",
+      "name": "Stairs Door",
+      "description": "Door that leads to entrance hall",
+      "upcCode": 8445515115515,
+      "x": 48.47869019543089,
+      "y": 0.5677994383205065,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": true,
+      "id": 24
+    },
+    {
+      "roomsId": "60",
+      "name": "Stairs Light",
+      "description": "Second floor light of the stairs",
+      "upcCode": 2131545168712,
+      "x": 49.999989934836115,
+      "y": 42.33284695945354,
+      "type": "light-switch",
+      "isOn": true,
+      "brightness": 100,
+      "id": 25
+    },
+    {
+      "roomsId": "60",
+      "name": "Hallway door",
+      "description": "Second floor hallway door",
+      "upcCode": 2311131532184,
+      "x": 2.506588153020284,
+      "y": 45.23982357469499,
+      "type": "door-lock",
+      "isLocked": false,
+      "isOpen": true,
+      "id": 26
     }
   ],
   "playlists": [

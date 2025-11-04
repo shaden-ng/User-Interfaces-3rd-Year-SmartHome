@@ -85,7 +85,7 @@ export function RoomViewBig({room}: RoomProps) {
 
     return (
         <div>
-            <h2 className={"room-name"}>{room.name}</h2>
+            <h2 className={"room-name-big"}>{room.name}</h2>
             <Box
                 className={"room-big"}
                 style={{
